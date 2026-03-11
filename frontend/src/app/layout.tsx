@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
-import './globals.css';
+import type { ReactNode } from "react";
+import "./globals.css";
 
 export const metadata = {
-  title: 'AI-Powered Test Assistant',
-  description: 'AI assisted test case and API test scenario generation',
+  title: "AI-Assisted QA Automation Workbench",
+  description: "QA-first workflow assistant with OpenAI support",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

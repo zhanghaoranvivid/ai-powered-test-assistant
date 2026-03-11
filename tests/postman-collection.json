@@ -1,41 +1,43 @@
 {
   "info": {
-    "name": "AI Test Assistant API",
+    "name": "AI-Assisted QA Workbench API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Generate functional test cases",
+      "name": "Generate scenarios",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": {
-          "raw": "{{baseUrl}}/api/test-cases/generate",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "test-cases", "generate"]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"featureDescription\":\"Login and logout session management\",\"apiEndpoint\":\"/api/login\",\"userStory\":\"As a user, I want to reset password so I can recover access.\"}",
-          "options": {"raw": {"language": "json"}}
-        }
+        "url": { "raw": "{{baseUrl}}/api/workbench/generate-scenarios", "host": ["{{baseUrl}}"], "path": ["api", "workbench", "generate-scenarios"] },
+        "body": { "mode": "raw", "raw": "{\"featureDescription\":\"User can reset password\",\"userStory\":\"As a user I can recover account\",\"acceptanceCriteria\":\"Confirmation email is sent\"}" }
       }
     },
     {
-      "name": "Generate API test cases",
+      "name": "Generate Playwright draft",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": {
-          "raw": "{{baseUrl}}/api/api-tests/generate",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "api-tests", "generate"]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"endpointUrl\":\"https://api.example.com/v1/login\",\"method\":\"POST\",\"samplePayload\":\"{\\\"email\\\":\\\"a@b.com\\\"}\"}",
-          "options": {"raw": {"language": "json"}}
-        }
+        "url": { "raw": "{{baseUrl}}/api/workbench/generate-automation", "host": ["{{baseUrl}}"], "path": ["api", "workbench", "generate-automation"] },
+        "body": { "mode": "raw", "raw": "{\"automationType\":\"playwright\",\"featureDescription\":\"Login and payment\",\"userStory\":\"Buyer can pay order\",\"acceptanceCriteria\":\"Payment success flow works\"}" }
+      }
+    },
+    {
+      "name": "Analyze failure",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/workbench/analyze-failure", "host": ["{{baseUrl}}"], "path": ["api", "workbench", "analyze-failure"] },
+        "body": { "mode": "raw", "raw": "{\"failureText\":\"timeout waiting for response body\",\"context\":\"api smoke\"}" }
+      }
+    },
+    {
+      "name": "Generate bug report",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/workbench/generate-bug-report", "host": ["{{baseUrl}}"], "path": ["api", "workbench", "generate-bug-report"] },
+        "body": { "mode": "raw", "raw": "{\"issueSummary\":\"Search returns 500 when keyword has unicode\",\"analysis\":{\"likelyRootCause\":\"unicode encoding\",\"defectCategory\":\"input validation\",\"recommendedChecks\":[\"validate encoding\",\"verify API contract\"],\"confidence\":\"Medium\"}}" }
       }
     }
   ]

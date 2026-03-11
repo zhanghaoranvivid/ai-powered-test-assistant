@@ -1,5 +1,5 @@
-# Resume lines
+# Resume snippets
 
-Built an AI-powered test engineering application to generate functional and API test cases from natural-language inputs, reducing manual test-case design time and improving regression coverage.
+Built AI-Assisted QA Automation Workbench, a production-style web tool that translates requirements into structured QA artifacts and automation drafts: functional/edge/negative scenarios, regression checklists, Playwright and API test templates, failure log analysis, and draft bug reports.
 
-Implemented a Next.js UI and Node.js LLM orchestration API with structured exports (JSON/CSV/TestRail), API scenario generation, and test history plumbing suitable for QA team workflows.
+Implemented an Express + Next.js stack with OpenAI integrations, strict JSON schemas, file-based session persistence, JSON/CSV exports, and Playwright coverage, showing practical SDET skills across test design, automation, and incident triage workflows.

@@ -7,3 +7,4 @@ backend/.env
 backend/.env.local
 frontend/.env.local
 *.log
+backend/data/
