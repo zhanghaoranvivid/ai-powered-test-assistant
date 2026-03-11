@@ -1,7 +1,5 @@
 # AI-Assisted QA Automation Workbench
 
-An interview-ready portfolio project for SDET and QA Automation roles that demonstrates how LLMs can improve test strategy, automation authoring, and incident triage.
-
 ## Goal
 Convert engineering requirements into:
 - functional test scenarios
@@ -61,9 +59,3 @@ npm run dev
 Frontend: `http://localhost:3000`
 Backend: `http://localhost:5000`
 
-## How it maps to JD language
-- Shows AI exposure in daily QA workflow (scenario generation, automation authoring, analysis)
-- Uses Selenium/Playwright-style test automation mindset with Playwright code output
-- Demonstrates API testing support with API draft validations
-- Produces structured artifacts (JSON/CSV) for review and traceability
-- Includes testing posture (Playwright tests + backend route tests)
