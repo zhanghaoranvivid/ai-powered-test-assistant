@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "AI Test Assistant API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Generate functional test cases",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/test-cases/generate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "test-cases", "generate"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"featureDescription\":\"Login and logout session management\",\"apiEndpoint\":\"/api/login\",\"userStory\":\"As a user, I want to reset password so I can recover access.\"}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "Generate API test cases",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/api-tests/generate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "api-tests", "generate"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"endpointUrl\":\"https://api.example.com/v1/login\",\"method\":\"POST\",\"samplePayload\":\"{\\\"email\\\":\\\"a@b.com\\\"}\"}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    }
+  ]
+}
